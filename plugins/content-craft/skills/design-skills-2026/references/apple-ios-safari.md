@@ -142,7 +142,8 @@ https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html (2026-11-2
 - Without `viewport-fit=cover` Safari letterboxes the page and insets are 0. With it, content
   runs under the notch or Dynamic Island and the home indicator until padded.
 - Use `max()` so the inset never removes your normal padding on devices without a cutout.
-- Support: `viewport-fit` iOS 11, `env(safe-area-inset-*)` iOS 11 (BCD).
+- Support: `viewport-fit` iOS 11, `env(safe-area-inset-*)` iOS 11.3; iOS 11.0 to 11.2 only
+  know the removed `constant()` spelling (BCD).
 
 Source: https://webkit.org/blog/7929/designing-websites-for-iphone-x/ ·
 https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/meta/name/viewport#viewport-fit (2026-11-28)
@@ -231,7 +232,7 @@ let autofill work with `autocomplete`.**
 |---|---|---|
 | `inputmode` | 12.2 | `none` works from iOS 13 |
 | `enterkeyhint` | 13.4 | values `enter done go next previous search send` |
-| `autocapitalize` | 5 (partial) | no effect on `contenteditable` |
+| `autocapitalize` | 10.3 (partial from 5) | no effect on `contenteditable` |
 | `autocorrect` | 14.5 | `on`/`off` |
 | `autocomplete="one-time-code"` | n/a | lets iOS offer the SMS code above the keyboard |
 
@@ -414,7 +415,7 @@ https://hackernoon.com/how-to-detect-instagram-facebook-and-tiktok-in-app-browse
 
 | Difference to Safari | Consequence | Source |
 |---|---|---|
-| **Service workers unavailable** in WKWebView unless the app opts into App-Bound Domains (max 10) | no offline cache, no web push; page must work without SW | BCD `api.ServiceWorker` webview_ios note |
+| **Service workers unavailable** in WKWebView unless the app opts into App-Bound Domains (max 10) or holds the Web Browser entitlement | no offline cache, no web push; page must work without SW | BCD `api.ServiceWorker` webview_ios note |
 | **Notifications / Push API absent** (`webview_ios`: no) | never gate content on a permission prompt | BCD `api.Notification`, `api.PushManager` |
 | **`window.open()` and `target="_blank"` do nothing** unless the app implements `WKUIDelegate createWebViewWith`; otherwise it returns `nil` | payment, OAuth and share pop-ups fail; open them in the same tab | BCD `api.Window.open` note · https://developer.apple.com/documentation/webkit/wkuidelegate/webview(_:createwebviewwith:for:windowfeatures:) |
 | **Storage is the app's, not Safari's**: separate cookies and `localStorage`; the app may use a non-persistent data store that is wiped | users are logged out vs. Safari; never rely on storage surviving a session | https://developer.apple.com/documentation/webkit/wkwebsitedatastore |
@@ -465,7 +466,8 @@ export default { projects: [
 ```
 
 - Playwright 1.65 ships profiles for iPhone 15 to iPhone 17 Pro Max (plus `landscape`) and
-  iPads; they set user agent, viewport, `deviceScaleFactor: 3`, `isMobile` and `hasTouch`.
+  iPads; they set user agent, viewport, `deviceScaleFactor` (3 on iPhones, 2 to 2.5 on
+  iPads), `isMobile` and `hasTouch`.
 - Limits of emulation: Playwright's WebKit is built from WebKit main, often ahead of shipping
   Safari, and is not iOS. It does not show the iOS toolbars, the on-screen keyboard, safe-area
   insets, input auto-zoom, rubber-band scrolling, Dynamic Type or in-app browser behaviour.

@@ -44,5 +44,14 @@ Alternative), Statuszeile „Last Reviewed", das alte Inhaltsverzeichnis.
 
 ## Nicht gemacht
 
-Keine Evals für den Skill, `content-craft` hat weder `specs/` noch `tests/content-craft/`.
-Der Struktur-Test (`tests/structure/check.sh`) ist grün.
+Keine Evals für den Skill, keine Spec unter `specs/content-craft/`.
+
+## Nachgezogen im Cold Review
+
+- Suite `plugins/content-craft/tests/validate.sh` mit Wrapper `tests/content-craft/run.sh`
+  (config-valid, skill-lint): Manifest, Versionsgleichstand, Frontmatter, Zeilenlimit, jeder
+  relative Link und Anker löst auf, keine verwaiste Referenz. Fängt genau die Fehler, die das
+  Aufteilen in `references/` erzeugen kann.
+- Vier Angaben in `apple-ios-safari.md` gegen BCD 8.1.11 und Playwright 1.65.1 korrigiert:
+  `env()` ab iOS 11.3 (nicht 11), `autocapitalize` voll ab 10.3, Service Worker in WKWebView
+  auch mit Web-Browser-Entitlement, `deviceScaleFactor` der iPad-Profile 2 bis 2,5.
