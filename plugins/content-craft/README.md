@@ -9,7 +9,7 @@ processing-fluency). Register the marketplace once, enable the plugin per projec
 | Skill | What it does |
 |---|---|
 | `blog-article-writing` | Draft, structure, edit and review blog posts using research-backed techniques — AIDA/PAS frameworks, headline patterns, readability guide, editing checklist, practice drills. |
-| `design-skills-2026` | Modern responsive mobile-first UI/UX — WCAG 2.1 AA, Core Web Vitals, color/typography, buttons, layout, motion, plus onboarding UI patterns (components, layout, motion). |
+| `design-skills-2026` | Modern responsive mobile-first UI/UX — WCAG 2.2 AA, Core Web Vitals, color/typography, buttons, layout, motion, onboarding UI patterns, plus sourced iPhone/iPad rules for Safari and in-app browsers (auto-zoom, safe areas, dvh, keyboard, WKWebView limits, Playwright WebKit testing). |
 
 Each skill carries its own `SKILL.md` plus `references/` with paste-ready detail.
 
