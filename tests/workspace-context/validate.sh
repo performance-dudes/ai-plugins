@@ -56,6 +56,12 @@ grep -q 'disable-model-invocation: true' \
   && ok "skill remains explicit-invocation only" \
   || bad "skill invocation guard is missing"
 
+for marker in 'CLAUDE.local.md' 'claude-md-and-agents-md' '@AGENTS.md' '/memory'; do
+  grep -qF -- "$marker" "$PLUGIN_DIR/skills/workspace-context/SKILL.md" \
+    && ok "AGENTS.md loading rule: $marker" \
+    || bad "AGENTS.md loading rule is missing: $marker"
+done
+
 grep -q 'additionalContext' \
   "$PLUGIN_DIR/skills/workspace-context/reference/reindex-workspace.sh.template" \
   && grep -q 'completion counts' \
