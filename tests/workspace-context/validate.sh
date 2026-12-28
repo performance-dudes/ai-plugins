@@ -56,7 +56,7 @@ grep -q 'disable-model-invocation: true' \
   && ok "skill remains explicit-invocation only" \
   || bad "skill invocation guard is missing"
 
-for marker in 'CLAUDE.local.md' 'claude-md-and-agents-md' '@AGENTS.md' '/memory'; do
+for marker in 'CLAUDE.local.md' 'claude-md-and-agents-md' '@AGENTS.md' 'disables every nested or child-repo' '/memory'; do
   grep -qF -- "$marker" "$PLUGIN_DIR/skills/workspace-context/SKILL.md" \
     && ok "AGENTS.md loading rule: $marker" \
     || bad "AGENTS.md loading rule is missing: $marker"

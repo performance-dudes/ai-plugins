@@ -161,7 +161,9 @@ file without a message. Before reporting the setup as done:
      ```
 
    - for everyone, a line `@AGENTS.md` in the `CLAUDE.md` next to the generated
-     `AGENTS.md`.
+     `AGENTS.md`. This disables every nested or child-repo `AGENTS.md` for people
+     without the setting; each of those folders then needs its own `CLAUDE.md`
+     with `@AGENTS.md`.
 3. Have the user run `/memory` in the configured root and confirm that the
    generated `AGENTS.md` is listed.
 
