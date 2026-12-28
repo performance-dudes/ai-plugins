@@ -38,6 +38,7 @@ non-destructive.
 | AC-WC-2-2 | The plugin ships the four reference templates from the source plugin; JSON parses and the Bash hook passes `bash -n`. | `tests/workspace-context/validate.sh` |
 | AC-WC-2-3 | The generated hook contract reports a compact success payload and fails clearly when Context Mode or completion counts are unavailable. | `tests/workspace-context/validate.sh` |
 | AC-WC-2-4 | The skill states that an unfiltered `ctx_search` is not a valid index check — a miss can come from a session in another project directory, a hit from session memory (`batch:` source) — and prescribes a falsifiable alternative: a `context-mode search` with the source label whose results carry the expected `Source:` path, repeated for at least two sibling repositories in a workspace; plus an exclusion check on a term present in an excluded and in legitimate files, run with `--limit` high enough that every legitimate file (counted with `rg -l`) appears and the result count stays below the limit. | `tests/workspace-context/validate.sh` (content markers); runtime behaviour not live-tested |
+| AC-WC-2-5 | The skill states when Claude Code loads the generated `AGENTS.md`, checks for `CLAUDE.md`, `.claude/CLAUDE.md`, and `CLAUDE.local.md` in the root and above it, offers both remedies, and verifies with `/memory`. | `tests/workspace-context/validate.sh` |
 
 ### US-WC-3 — Keep public documentation truthful
 

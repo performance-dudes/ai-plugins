@@ -143,6 +143,30 @@ files remain authoritative for their own repository.
 Do not copy the reference template verbatim: adapt its wording to the
 observed project kind and verify that no template placeholders remain.
 
+### When Claude Code loads the file
+
+By default Claude Code loads `AGENTS.md` only if neither the working directory
+nor any directory above it contains a `CLAUDE.md`, `.claude/CLAUDE.md`, or
+`CLAUDE.local.md` (`~/.claude/CLAUDE.md` does not count). Otherwise it skips the
+file without a message. Before reporting the setup as done:
+
+1. Look for those three files in the configured root, in every directory above
+   it, and in the child repositories. Report each one you find.
+2. If there is one, offer both remedies and let the user choose:
+   - per person, in `~/.claude/settings.json` (no effect in project or local
+     settings; before Claude Code 2.1.285 the ID is `agents-md@builtin`):
+
+     ```json
+     {"pluginConfigs":{"cc-plugin-agents-md@builtin":{"options":{"instructionFiles":"claude-md-and-agents-md"}}}}
+     ```
+
+   - for everyone, a line `@AGENTS.md` in the `CLAUDE.md` next to the generated
+     `AGENTS.md`. This disables every nested or child-repo `AGENTS.md` for people
+     without the setting; each of those folders then needs its own `CLAUDE.md`
+     with `@AGENTS.md`.
+3. Have the user run `/memory` in the configured root and confirm that the
+   generated `AGENTS.md` is listed.
+
 ## Hook and performance rules
 
 Keep indexing project-local rather than registering a global plugin hook.

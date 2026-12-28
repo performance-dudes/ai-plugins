@@ -78,6 +78,11 @@ starting Claude Code inside a child repository does not reliably load the parent
 workspace instructions. Use `/cwd /path/to/project-or-workspace` or start a
 new session at the configured root.
 
+Claude Code loads `AGENTS.md` by default only if neither the working directory
+nor any directory above it contains a `CLAUDE.md`, `.claude/CLAUDE.md`, or
+`CLAUDE.local.md`. The skill checks for these files and offers a remedy; run
+`/memory` to see which instruction files were loaded.
+
 ## Reference templates
 
 - [`AGENTS.md.template`](skills/workspace-context/reference/AGENTS.md.template)
